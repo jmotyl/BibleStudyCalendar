@@ -340,21 +340,56 @@
     "2027-08-21": "Bible Study: Malachi 4"
   };
 
-  // Snacks rotation, in order, looping back to the top after Dan:
-  var SNACK_ROTATION = ["Kathy", "Maryanne", "Tina", "Dan", "Karen"];
+  var SNACKS = {
+      "2027-01-02": "Snacks: Kathy",
+      "2027-01-09": "Snacks: Karen",
+      "2027-01-16": "Snacks: Maryanne",
+      "2027-01-23": "Snacks: Tina",
+      "2027-01-30": "Snacks: Kathy",
+      "2027-02-06": "Snacks: Karen",
+      "2027-02-13": "Snacks: Dan",
+      "2027-02-20": "Snacks: Maryanne",
+      "2027-02-27": "Snacks: Kathy",
+      "2027-03-06": "Snacks: Karen",
+      "2027-03-13": "Snacks: Tina",
+      "2027-03-20": "Snacks: Dan",
+      "2027-03-27": "Snacks: Kathy",
+      "2027-04-03": "Snacks: Karen",
+      "2027-04-10": "Snacks: Maryanne",
+      "2027-04-17": "Snacks: Tina",
+      "2027-04-24": "Snacks: Kathy",
+      "2027-05-01": "Snacks: Karen",
+      "2027-05-08": "Snacks: Dan",
+      "2027-05-15": "Snacks: Maryanne",
+      "2027-05-22": "Snacks: Kathy",
+      "2027-05-29": "Snacks: Karen",
+      "2027-06-05": "Snacks: Tina",
+      "2027-06-12": "Snacks: Dan",
+      "2027-06-19": "Snacks: Kathy",
+      "2027-06-26": "Snacks: Karen",
+      "2027-07-03": "Snacks: Maryanne",
+      "2027-07-10": "Snacks: Tina",
+      "2027-07-17": "Snacks: Kathy",
+      "2027-07-24": "Snacks: Karen",
+      "2027-07-31": "Snacks: Dan",
+      "2027-08-07": "Snacks: Maryanne",
+      "2027-08-14": "Snacks: Kathy",
+      "2027-08-21": "Snacks: Karen"
+  };
 
   // Each Saturday also gets:
   //   - "Hosting: Kathy" / "Hosting: Karen", alternating each week,
   //     starting with Kathy on Jan 2.
   //   - "Snacks: <name>", rotating through SNACK_ROTATION, starting
-  //     with Kathy on Jan 2.
+  //     with Kathy on Jan 2.  Kathy will serve when hosting, Karen will serve when hosting, 
+  //     and the others will rotate through the rest of the year.
   Object.keys(BIBLE_STUDY_READINGS).sort().forEach(function (key, week) {
     events[key] = [
       { title: BIBLE_STUDY_READINGS[key], time: "18:00", color: "teal" },
       { title: week % 2 === 0 ? "Hosting: Kathy" : "Hosting: Karen",
-        time: "18:00", color: "indigo" },
-      { title: "Snacks: " + SNACK_ROTATION[week % SNACK_ROTATION.length],
-        time: "18:00", color: "amber" }
+            time: "18:00", color: "indigo"
+      },
+      { title: SNACKS[key], time: "18:00", color: "amber" }
     ];
   });
 
